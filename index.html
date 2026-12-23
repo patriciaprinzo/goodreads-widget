@@ -16,9 +16,10 @@
     * { box-sizing: border-box; }
     html, body { margin: 0; padding: 0; width: 100%; background: transparent; }
     body { color: var(--text); font-family: Georgia, "Times New Roman", serif; }
-    .shelf { width: 100%; padding: 2px 4px; overflow: hidden; }
+    .shelf { width: 100%; max-width: 520px; margin: 0 auto; padding: 2px 4px; overflow: hidden; }
     .journal-label {
       margin: 0 0 7px;
+      text-align: center;
       color: var(--gold);
       font-family: Arial, sans-serif;
       font-size: 9px;
@@ -29,6 +30,7 @@
     }
     .section-title {
       margin: 0 0 12px;
+      text-align: center;
       color: var(--text);
       font-family: Georgia, "Times New Roman", serif;
       font-size: 23px;
@@ -59,8 +61,10 @@
       align-items: center !important;
       gap: 12px !important;
       width: 100% !important;
+      max-width: 440px !important;
+      justify-content: center !important;
       padding: 12px 12px !important;
-      margin: 0 0 10px !important;
+      margin: 0 auto 10px !important;
       border: 1px solid var(--line) !important;
       border-radius: 12px !important;
       background: rgba(255, 255, 255, .025) !important;
