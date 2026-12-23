@@ -4,75 +4,77 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#171615">
-  <title>Goodreads Reading Shelf</title>
+  <title>Reading list</title>
   <style>
     :root {
       color-scheme: dark;
       --bg: #171615;
-      --panel: #1d1b19;
       --text: #eee8dc;
-      --muted: #b7aa96;
-      --gold: #b18a55;
-      --line: rgba(215, 196, 164, .18);
+      --gold: #c5a16b;
+      --line: rgba(215, 196, 164, .16);
     }
     * { box-sizing: border-box; }
-    html, body { margin: 0; min-height: 100%; background: var(--bg); }
-    body {
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-      padding: 0;
-    }
-    .shelf {
-      width: 100%;
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 8px;
-      padding: 12px 16px;
-      overflow: hidden;
-    }
+    html, body { margin: 0; padding: 0; width: 100%; background: transparent; }
+    body { color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+    .shelf { width: 100%; padding: 2px 4px; overflow: hidden; }
     #gr_custom_widget_1798029618,
-    #gr_custom_widget_1798029618 * { max-width: 100%; }
-    #gr_custom_widget_1798029618 {
+    #gr_custom_widget_1798029618 table {
+      width: 100% !important;
+      max-width: 100% !important;
+      background: transparent !important;
+      border: 0 !important;
       color: var(--text) !important;
       font-family: Georgia, "Times New Roman", serif !important;
-      background: transparent !important;
     }
-    #gr_custom_widget_1798029618 a {
-      color: var(--text) !important;
-      text-decoration: none;
-    }
-    #gr_custom_widget_1798029618 a:hover { color: var(--gold) !important; }
-    #gr_custom_widget_1798029618 .gr_custom_header { display: none !important; }
-    #gr_custom_widget_1798029618 .gr_custom_each_container {
-      border-bottom: 1px solid var(--line) !important;
-      padding: 11px 0 !important;
-    }
-    #gr_custom_widget_1798029618 .gr_custom_each_container:last-child { border-bottom: 0 !important; }
-    #gr_custom_widget_1798029618 .gr_custom_title {
-      font-size: 15px !important;
-      line-height: 1.35 !important;
-    }
+    #gr_custom_widget_1798029618 .gr_custom_header,
     #gr_custom_widget_1798029618 .gr_custom_author,
     #gr_custom_widget_1798029618 .gr_custom_review,
-    #gr_custom_widget_1798029618 .gr_custom_tags {
-      color: var(--muted) !important;
-      font-family: Arial, sans-serif !important;
-      font-size: 11px !important;
-      line-height: 1.5 !important;
-    }
+    #gr_custom_widget_1798029618 .gr_custom_tags,
+    #gr_custom_widget_1798029618 .gr_custom_cover,
     #gr_custom_widget_1798029618 img {
-      border: 1px solid var(--line);
-      border-radius: 3px;
+      display: none !important;
     }
-    @media (max-width: 480px) { .shelf { padding: 9px 10px; } }
+    #gr_custom_widget_1798029618 .gr_custom_each_container {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: flex-start !important;
+      gap: 5px !important;
+      width: 100% !important;
+      padding: 10px 2px !important;
+      margin: 0 !important;
+      border: 0 !important;
+      border-bottom: 1px solid var(--line) !important;
+      background: transparent !important;
+    }
+    #gr_custom_widget_1798029618 .gr_custom_each_container:last-child {
+      border-bottom: 0 !important;
+    }
+    #gr_custom_widget_1798029618 .gr_custom_title,
+    #gr_custom_widget_1798029618 .gr_custom_title a {
+      display: block !important;
+      color: var(--text) !important;
+      font-family: Georgia, "Times New Roman", serif !important;
+      font-size: 15px !important;
+      line-height: 1.35 !important;
+      font-weight: normal !important;
+      text-decoration: none !important;
+    }
+    #gr_custom_widget_1798029618 .gr_custom_rating {
+      display: block !important;
+      color: var(--gold) !important;
+      font-size: 13px !important;
+      letter-spacing: 1px !important;
+      line-height: 1 !important;
+    }
+    #gr_custom_widget_1798029618 a:hover { color: var(--gold) !important; }
   </style>
 </head>
 <body>
-  <section class="shelf" aria-label="Goodreads read shelf">
+  <main class="shelf" aria-label="Books and ratings">
     <div id="gr_custom_widget_1798029618">
-      <p style="color:#b7aa96;font:italic 14px Georgia,serif">Loading books…</p>
+      <p style="color:#b7aa96;font:italic 13px Georgia,serif">Loading…</p>
     </div>
-  </section>
-  <script src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=3&order=d&shelf=read&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=1&show_title=1&sort=date_read&widget_bg_color=1D1B19&widget_bg_transparent=&widget_border_width=0&widget_id=1798029618&widget_text_color=EEE8DC&widget_title_size=medium&widget_width=medium"></script>
+  </main>
+  <script src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=3&order=d&shelf=read&show_author=0&show_cover=0&show_rating=1&show_review=0&show_tags=0&show_title=1&sort=date_read&widget_bg_color=171615&widget_bg_transparent=1&widget_border_width=0&widget_id=1798029618&widget_text_color=EEE8DC&widget_title_size=medium&widget_width=medium"></script>
 </body>
 </html>
