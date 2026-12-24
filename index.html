@@ -1,158 +1,111 @@
-<!doctype html>
-<html lang="pt">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#191919">
-  <title>The Reading Journal — Recently Read</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --background: #191919;
-      --text: #ebe8d5;
-      --gold-light: #b69a5e;
-      --muted: #b8b09d;
-      --logo-width: 70px; /* tamanho do logótipo do Goodreads */
-    }
 
-    * { box-sizing: border-box; }
+<style>
+  .gr_custom_container_1798071522 {
+    border: 1px solid #aaa;
+    border-radius: 10px;
+    padding: 12px;
+    background-color: transparent;
+    color: #403818;
+    width: 200px;
+    font-family: inherit;
+    box-sizing: border-box;
+  }
 
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--background);
-      overflow-x: hidden;
-    }
+  .gr_custom_header_1798071522 {
+    border-bottom: 1px solid #aaa;
+    width: 100%;
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    text-align: center;
+    font-size: 16px;
+  }
 
-    body {
-      color: var(--text);
-      font-family: Georgia, "Times New Roman", serif;
-    }
+  .gr_custom_header_1798071522 a {
+    text-decoration: none;
+    color: inherit;
+  }
 
-    .shelf {
-      width: 100%;
-      max-width: 380px;
-      margin: 0 auto;
-      padding: 8px 18px 12px;
-    }
+  .gr_custom_each_container_1798071522 {
+    width: 100%;
+    clear: both;
+    margin-bottom: 12px;
+    overflow: auto;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #aaa;
+    box-sizing: border-box;
+  }
 
-    .eyebrow {
-      margin: 0 0 7px;
-      color: var(--gold-light);
-      font: 600 10px/1.5 Arial, sans-serif;
-      letter-spacing: 3px;
-      text-align: center;
-      text-transform: uppercase;
-    }
+  .gr_custom_book_container_1798071522 {
+    overflow: hidden;
+    height: 75px;
+    float: left;
+    margin-right: 9px;
+    width: 49px;
+    border-radius: 4px;
+  }
 
-    h1 {
-      margin: 0 0 16px;
-      font: normal 27px/1.15 Georgia, "Times New Roman", serif;
-      text-align: center;
-    }
+  .gr_custom_book_container_1798071522 img {
+    height: 75px;
+    width: 49px;
+    object-fit: cover;
+    border-radius: 4px;
+  }
 
-    .loading {
-      color: var(--muted);
-      font: italic 12px Georgia, serif;
-      text-align: center;
-    }
+  .gr_custom_rating_1798071522 {
+    float: none;
+    margin-bottom: 5px;
+  }
 
-    /* Contentor do Goodreads */
-    #gr_custom_widget_1798029618 [class^="gr_custom_container_"] {
-      width: 100%;
-      margin: 0;
-      padding: 0;
-      border: 0;
-      background: transparent;
-      color: var(--text);
-    }
+  .gr_custom_rating_1798071522 img {
+    width: 13px !important;
+    height: 13px !important;
+  }
 
-    #gr_custom_widget_1798029618 [class^="gr_custom_header_"],
-    #gr_custom_widget_1798029618 [class^="gr_custom_tags_"] {
-      display: none;
-    }
+  .gr_custom_title_1798071522 {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.4;
+    margin-bottom: 3px;
+  }
 
-    /* Cada livro */
-    #gr_custom_widget_1798029618 [class^="gr_custom_each_container_"] {
-      display: block !important;
-      visibility: visible !important;
-      width: 100%;
-      margin: 0 0 14px;
-      padding: 0;
-      border: 0;
-      overflow: hidden;
-      font-size: 18px;
-      line-height: 1.25;
-      text-align: left;
-      overflow-wrap: anywhere;
-    }
+  .gr_custom_title_1798071522 a,
+  .gr_custom_author_1798071522 a {
+    color: inherit;
+    text-decoration: none;
+  }
 
-    /* Capa */
-    #gr_custom_widget_1798029618 [class^="gr_custom_book_container_"] {
-      float: none;
-      width: 58px;
-      height: auto;
-      margin: 0 0 4px;
-    }
+  .gr_custom_author_1798071522 {
+    font-size: 10px;
+    opacity: 0.75;
+    line-height: 1.4;
+  }
 
-    #gr_custom_widget_1798029618 [class^="gr_custom_book_container_"] img {
-      display: block;
-      width: 58px;
-      height: auto;
-    }
+  .gr_custom_tags_1798071522 {
+    display: none;
+  }
 
-    /* Estrelas em dourado escuro (#403818) */
-    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] {
-      float: none;
-      margin: 0 0 2px;
-    }
+  #gr_custom_widget_1798071522 a:hover {
+    text-decoration: underline;
+  }
 
-    /* Recolor only the rating stars, not covers or the Goodreads logo. */
-    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] img[src*="star"] {
-      filter: brightness(0) saturate(100%) invert(19%) sepia(13%) saturate(1418%) hue-rotate(11deg) brightness(93%) contrast(91%) !important;
-    }
+  #gr_custom_widget_1798071522 center {
+    display: none;
+  }
+</style>
 
-    /* Título e autor */
-    #gr_custom_widget_1798029618 [class^="gr_custom_title_"] {
-      display: block;
-      margin: 0;
-      color: var(--gold-light);
-      font: normal 18px/1.25 Georgia, "Times New Roman", serif;
-    }
+<div id="gr_custom_widget_1798071522">
+  <div class="gr_custom_container_1798071522">
+    <h2 class="gr_custom_header_1798071522">
+      <a rel="nofollow"
+         href="https://www.goodreads.com/review/list/144024437-pat?shelf=read">
+        Pat's books
+      </a>
+    </h2>
+  </div>
+</div>
 
-    #gr_custom_widget_1798029618 [class^="gr_custom_author_"] {
-      display: block;
-      margin: 2px 0 0;
-      color: var(--gold-light);
-      font: normal 15px/1.25 Georgia, "Times New Roman", serif;
-    }
-
-    #gr_custom_widget_1798029618 a {
-      color: var(--gold-light);
-      text-decoration: none;
-    }
-
-    #gr_custom_widget_1798029618 a:hover { color: #d0b77e; }
-
-    /* Logótipo: a única imagem que não é capa nem estrela */
-    #gr_custom_widget_1798029618
-    img:not([class^="gr_custom_book_container_"] img):not([class^="gr_custom_rating_"] img) {
-      display: block;
-      width: var(--logo-width) !important;
-      height: auto !important;
-      margin: 6px auto 0;
-      opacity: .6;
-    }
-  </style>
-</head>
-<body>
-  <main class="shelf" aria-label="Recently read books">
-    <p class="eyebrow">The Reading Journal</p>
-    <h1>Recently Read</h1>
-    <div id="gr_custom_widget_1798029618">
-      <p class="loading">Loading…</p>
-    </div>
-  </main>
-  <script src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=3&order=d&shelf=read&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=0&show_title=1&sort=date_read&widget_bg_color=22211F&widget_bg_transparent=1&widget_border_width=0&widget_id=1798029618&widget_text_color=EBE8D5&widget_title_size=medium&widget_width=medium"></script>
-</body>
-</html>
+<script
+  src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=3&order=d&shelf=read&show_author=1&show_cover=1&show_rating=1&show_review=0&show_tags=0&show_title=1&sort=date_read&widget_bg_color=FFFFFF&widget_bg_transparent=true&widget_border_width=0&widget_id=1798071522&widget_text_color=403818&widget_title_size=medium&widget_width=thin"
+  type="text/javascript"
+  charset="utf-8">
+</script>
