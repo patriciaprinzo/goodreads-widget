@@ -99,16 +99,29 @@
       height: auto;
     }
 
-    /* Estrelas: vermelho para dourado escuro */
+    /* Estrelas em dourado escuro (#403818) */
     #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] {
       float: none;
       margin: 0 0 2px;
-      filter: hue-rotate(40deg) saturate(.8) brightness(.9);
+    }
+
+    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] img {
+      filter: brightness(0) saturate(100%) invert(19%) sepia(17%) saturate(1090%) hue-rotate(8deg) brightness(91%) contrast(89%);
     }
 
     /* Título e autor */
+    #gr_custom_widget_1798029618 [class^="gr_custom_title_"] {
+      display: block;
+      margin: 0;
+      color: var(--gold-light);
+      font: normal 18px/1.25 Georgia, "Times New Roman", serif;
+    }
+
     #gr_custom_widget_1798029618 [class^="gr_custom_author_"] {
-      font-size: 18px;
+      display: block;
+      margin: 2px 0 0;
+      color: var(--gold-light);
+      font: normal 15px/1.25 Georgia, "Times New Roman", serif;
     }
 
     #gr_custom_widget_1798029618 a {
