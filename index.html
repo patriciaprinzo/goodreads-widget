@@ -1,138 +1,131 @@
 <!doctype html>
-<html lang="en">
+<html lang="pt">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#22211f">
+  <meta name="theme-color" content="#191919">
   <title>The Reading Journal — Recently Read</title>
   <style>
     :root {
       color-scheme: dark;
-      --background: #22211f;
+      --background: #191919;
       --text: #ebe8d5;
-      --gold: #a88b4a;
       --gold-light: #b69a5e;
-      --line: rgba(182,154,94,.42);
       --muted: #b8b09d;
+      --logo-width: 70px; /* tamanho do logótipo do Goodreads */
     }
+
     * { box-sizing: border-box; }
-    html, body { margin: 0; padding: 0; width: 100%; background: transparent; }
-    body { color: var(--text); font-family: Georgia, "Times New Roman", serif; }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--background);
+      overflow-x: hidden;
+    }
+
+    body {
+      color: var(--text);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
     .shelf {
       width: 100%;
       max-width: 380px;
       margin: 0 auto;
-      padding: 8px 10px 12px;
-      text-align: center;
-      background: var(--background);
-      border: 1px solid var(--line);
-      border-radius: 10px;
+      padding: 8px 18px 12px;
     }
+
     .eyebrow {
       margin: 0 0 7px;
       color: var(--gold-light);
       font: 600 10px/1.5 Arial, sans-serif;
       letter-spacing: 3px;
+      text-align: center;
       text-transform: uppercase;
     }
+
     h1 {
-      margin: 0 0 12px;
-      color: var(--text);
+      margin: 0 0 16px;
       font: normal 27px/1.15 Georgia, "Times New Roman", serif;
+      text-align: center;
     }
-    #gr_custom_widget_1798029618,
-    #gr_custom_widget_1798029618 table {
-      width: 100% !important;
-      max-width: 100% !important;
-      margin: 0 auto !important;
-      padding: 0 !important;
-      background: transparent !important;
-      border: 0 !important;
-      color: var(--text) !important;
-      font-family: Georgia, "Times New Roman", serif !important;
+
+    .loading {
+      color: var(--muted);
+      font: italic 12px Georgia, serif;
+      text-align: center;
     }
-    #gr_custom_widget_1798029618 .gr_custom_header { display: none !important; }
-    #gr_custom_widget_1798029618 .gr_custom_each_container {
-      display: block !important;
-      float: none !important;
-      clear: both !important;
-      width: 100% !important;
-      min-height: 70px !important;
-      margin: 0 0 10px !important;
-      padding: 4px 0 9px !important;
-      border: 0 !important;
-      border-bottom: 1px solid var(--line) !important;
-      border-radius: 0 !important;
-      background: transparent !important;
-      box-shadow: none !important;
-      text-align: left !important;
-      overflow: auto !important;
+
+    /* Contentor do Goodreads */
+    #gr_custom_widget_1798029618 [class^="gr_custom_container_"] {
+      width: 100%;
+      margin: 0;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      color: var(--text);
     }
-    #gr_custom_widget_1798029618 .gr_custom_each_container:last-child {
-      margin-bottom: 0 !important;
-      border-bottom: 0 !important;
+
+    #gr_custom_widget_1798029618 [class^="gr_custom_header_"],
+    #gr_custom_widget_1798029618 [class^="gr_custom_tags_"] {
+      display: none;
     }
-    #gr_custom_widget_1798029618 .gr_custom_cover {
-      float: left !important;
-      display: block !important;
-      width: 39px !important;
-      margin: 0 8px 2px 0 !important;
+
+    /* Cada livro */
+    #gr_custom_widget_1798029618 [class^="gr_custom_each_container_"] {
+      width: 100%;
+      margin: 0 0 14px;
+      padding: 0;
+      border: 0;
+      overflow: hidden;
+      font-size: 18px;
+      line-height: 1.25;
+      text-align: left;
+      overflow-wrap: anywhere;
     }
-    #gr_custom_widget_1798029618 .gr_custom_cover img {
-      display: block !important;
-      width: 39px !important;
-      height: 60px !important;
-      object-fit: cover !important;
-      border: 0 !important;
-      border-radius: 2px !important;
+
+    /* Capa */
+    #gr_custom_widget_1798029618 [class^="gr_custom_book_container_"] {
+      float: none;
+      width: 58px;
+      height: auto;
+      margin: 0 0 4px;
     }
-    #gr_custom_widget_1798029618 .gr_custom_title,
-    #gr_custom_widget_1798029618 .gr_custom_title a {
-      color: var(--gold-light) !important;
-      font: normal 16px/1.25 Georgia, "Times New Roman", serif !important;
-      text-decoration: none !important;
+
+    #gr_custom_widget_1798029618 [class^="gr_custom_book_container_"] img {
+      display: block;
+      width: 58px;
+      height: auto;
     }
-    #gr_custom_widget_1798029618 .gr_custom_author,
-    #gr_custom_widget_1798029618 .gr_custom_author a {
-      color: var(--muted) !important;
-      font: normal 10px/1.4 Georgia, "Times New Roman", serif !important;
-      text-decoration: none !important;
+
+    /* Estrelas: vermelho para dourado escuro */
+    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] {
+      float: none;
+      margin: 0 0 2px;
+      filter: hue-rotate(40deg) saturate(.8) brightness(.9);
     }
-    #gr_custom_widget_1798029618 .gr_custom_review {
-      display: block !important;
-      margin-top: 3px !important;
-      color: var(--muted) !important;
-      font: italic 11px/1.35 Georgia, "Times New Roman", serif !important;
+
+    /* Título e autor */
+    #gr_custom_widget_1798029618 [class^="gr_custom_author_"] {
+      font-size: 18px;
     }
-    #gr_custom_widget_1798029618 .gr_custom_rating {
-      float: right !important;
-      margin: 0 0 3px 6px !important;
-      color: var(--gold) !important;
+
+    #gr_custom_widget_1798029618 a {
+      color: var(--gold-light);
+      text-decoration: none;
     }
-    #gr_custom_widget_1798029618 .gr_custom_rating img {
-      width: 15px !important;
+
+    #gr_custom_widget_1798029618 a:hover { color: #d0b77e; }
+
+    /* Logótipo: a única imagem que não é capa nem estrela */
+    #gr_custom_widget_1798029618
+    img:not([class^="gr_custom_book_container_"] img):not([class^="gr_custom_rating_"] img) {
+      display: block;
+      width: var(--logo-width) !important;
       height: auto !important;
-      filter: sepia(1) saturate(2.2) hue-rotate(355deg) brightness(.78) !important;
-    }
-    #gr_custom_widget_1798029618 .gr_custom_tags { display: none !important; }
-    #gr_custom_widget_1798029618 a,
-    #gr_custom_widget_1798029618 a:link,
-    #gr_custom_widget_1798029618 a:visited {
-      color: var(--gold-light) !important;
-      text-decoration: none !important;
-    }
-    #gr_custom_widget_1798029618 a:hover { color: #d0b77e !important; }
-    #gr_custom_widget_1798029618 .gr_custom_footer {
-      display: block !important;
-      margin: 5px auto 0 !important;
-      text-align: center !important;
-      opacity: .35 !important;
-    }
-    #gr_custom_widget_1798029618 .gr_custom_footer img {
-      max-width: 76px !important;
-      max-height: 13px !important;
-      width: auto !important;
-      height: auto !important;
+      margin: 6px auto 0;
+      opacity: .6;
     }
   </style>
 </head>
@@ -141,7 +134,7 @@
     <p class="eyebrow">The Reading Journal</p>
     <h1>Recently Read</h1>
     <div id="gr_custom_widget_1798029618">
-      <p style="color:#b8b09d;font:italic 12px Georgia,serif">Loading…</p>
+      <p class="loading">Loading…</p>
     </div>
   </main>
   <script src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=3&order=d&shelf=read&show_author=1&show_cover=1&show_rating=1&show_review=1&show_tags=0&show_title=1&sort=date_read&widget_bg_color=22211F&widget_bg_transparent=1&widget_border_width=0&widget_id=1798029618&widget_text_color=EBE8D5&widget_title_size=medium&widget_width=medium"></script>
