@@ -74,6 +74,8 @@
 
     /* Cada livro */
     #gr_custom_widget_1798029618 [class^="gr_custom_each_container_"] {
+      display: block !important;
+      visibility: visible !important;
       width: 100%;
       margin: 0 0 14px;
       padding: 0;
@@ -105,8 +107,9 @@
       margin: 0 0 2px;
     }
 
-    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] img {
-      filter: brightness(0) saturate(100%) invert(19%) sepia(17%) saturate(1090%) hue-rotate(8deg) brightness(91%) contrast(89%);
+    /* Recolor only the rating stars, not covers or the Goodreads logo. */
+    #gr_custom_widget_1798029618 [class^="gr_custom_rating_"] img[src*="star"] {
+      filter: brightness(0) saturate(100%) invert(19%) sepia(13%) saturate(1418%) hue-rotate(11deg) brightness(93%) contrast(91%) !important;
     }
 
     /* Título e autor */
