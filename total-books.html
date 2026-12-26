@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0;
+    padding: 0;
+    background: transparent;
+    color: #E8DFCE;
+    font-family: Georgia, serif;
+  }
+  body { padding: 12px; }
+  .journal-header { margin-bottom: 13px; }
+  .journal-title {
+    font-family: Georgia, serif;
+    font-size: 23px;
+    font-weight: normal;
+    letter-spacing: 0.3px;
+    color: #E8DFCE;
+    margin-bottom: 5px;
+  }
+  .journal-subtitle {
+    font-family: Georgia, serif;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #B49A70;
+  }
+  .journal-divider {
+    border: none;
+    border-top: 1px solid #78694F;
+    margin: 13px 0;
+  }
+  .counter-card {
+    width: 100%;
+    min-height: 112px;
+    border: 1px solid #78694F;
+    border-radius: 10px;
+    background: #191919;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 17px 12px 15px;
+    text-align: center;
+  }
+  .counter-number {
+    color: #E8DFCE;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    line-height: 1.15;
+    font-weight: normal;
+    letter-spacing: 0.5px;
+    font-variant-numeric: tabular-nums;
+  }
+  .counter-label {
+    margin-top: 6px;
+    color: #B9AA91;
+    font-family: Georgia, serif;
+    font-size: 10px;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  .counter-updated {
+    margin-top: 8px;
+    color: #78694F;
+    font-family: Georgia, serif;
+    font-size: 9px;
+  }
+</style>
+</head>
+<body>
+  <div class="journal-header">
+    <div class="journal-title">The Reading Journal</div>
+    <div class="journal-subtitle">books read in total</div>
+    <hr class="journal-divider">
+  </div>
+
+  <div class="counter-card">
+    <div class="counter-number" id="book-count">—</div>
+    <div class="counter-label">books read</div>
+    <div class="counter-updated" id="last-updated">Updating from Goodreads…</div>
+  </div>
+
+<script>
+(async function () {
+  const countEl = document.getElementById("book-count");
+  const updatedEl = document.getElementById("last-updated");
+  try {
+    const response = await fetch("./total-books.json?t=" + Date.now(), { cache: "no-store" });
+    if (!response.ok) throw new Error("Count file unavailable");
+    const data = await response.json();
+    if (!Number.isInteger(data.count) || data.count < 0) throw new Error("Invalid count");
+    countEl.textContent = data.count.toLocaleString("en-US");
+    updatedEl.textContent = data.updated_at
+      ? "Updated " + new Date(data.updated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
+      : "Synced with Goodreads";
+  } catch (error) {
+    countEl.textContent = "—";
+    updatedEl.textContent = "Goodreads count temporarily unavailable";
+  }
+})();
+</script>
+</body>
+</html>
