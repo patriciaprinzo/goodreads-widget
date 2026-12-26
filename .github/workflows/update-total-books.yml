@@ -1,0 +1,66 @@
+name: Update Goodreads total books
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-count:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Read public Goodreads shelf count
+        run: |
+          python - <<'PY'
+          import json, re
+          from datetime import datetime, timezone
+          from urllib.request import Request, urlopen
+
+          url = "https://www.goodreads.com/review/list/144024437?shelf=read"
+          request = Request(url, headers={
+              "User-Agent": "Mozilla/5.0 (compatible; ReadingJournalCounter/1.0)"
+          })
+          with urlopen(request, timeout=30) as response:
+              html = response.read().decode("utf-8", errors="replace")
+
+          patterns = [
+              r"Showing\\s+[\\d,]+\\s*[-–]\\s*[\\d,]+\\s+of\\s+([\\d,]+)",
+              r"([\\d,]+)\\s+books?\\s+on\\s+this\\s+shelf",
+              r"([\\d,]+)\\s+books?\\s+read"
+          ]
+          count = None
+          for pattern in patterns:
+              match = re.search(pattern, html, re.IGNORECASE)
+              if match:
+                  count = int(match.group(1).replace(",", ""))
+                  break
+
+          if count is None:
+              raise SystemExit("Could not find the total number of books on the public Goodreads read shelf; keeping the previous count.")
+
+          data = {
+              "count": count,
+              "updated_at": datetime.now(timezone.utc).isoformat()
+          }
+          with open("total-books.json", "w", encoding="utf-8") as file:
+              json.dump(data, file, ensure_ascii=False, indent=2)
+              file.write("\\n")
+          print(f"Updated Goodreads read shelf count: {count}")
+          PY
+
+      - name: Commit updated count
+        run: |
+          if git diff --quiet -- total-books.json; then
+            echo "Count has not changed."
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add total-books.json
+            git commit -m "Update Goodreads total books count"
+            git push
+          fi
