@@ -29,9 +29,9 @@ jobs:
               html = response.read().decode("utf-8", errors="replace")
 
           patterns = [
-              r"Showing\\s+[\\d,]+\\s*[-–]\\s*[\\d,]+\\s+of\\s+([\\d,]+)",
-              r"([\\d,]+)\\s+books?\\s+on\\s+this\\s+shelf",
-              r"([\\d,]+)\\s+books?\\s+read"
+              r"Showing\s+[\d,]+\s*[-–]\s*[\d,]+\s+of\s+([\d,]+)",
+              r"([\d,]+)\s+books?\s+on\s+this\s+shelf",
+              r"([\d,]+)\s+books?\s+read"
           ]
           count = None
           for pattern in patterns:
@@ -49,7 +49,7 @@ jobs:
           }
           with open("total-books.json", "w", encoding="utf-8") as file:
               json.dump(data, file, ensure_ascii=False, indent=2)
-              file.write("\\n")
+              file.write("\n")
           print(f"Updated Goodreads read shelf count: {count}")
           PY
 
