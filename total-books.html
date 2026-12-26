@@ -70,6 +70,16 @@
     font-family: Georgia, serif;
     font-size: 9px;
   }
+
+  /* Goodreads' official widget is loaded in the browser and kept off-screen. */
+  #gr_count_source_1798080001 {
+    position: absolute;
+    left: -10000px;
+    top: 0;
+    width: 600px;
+    visibility: hidden;
+    pointer-events: none;
+  }
 </style>
 </head>
 <body>
@@ -80,29 +90,56 @@
   </div>
 
   <div class="counter-card">
-    <div class="counter-number" id="book-count">—</div>
+    <div class="counter-number" id="book-count">128</div>
     <div class="counter-label">books read</div>
-    <div class="counter-updated" id="last-updated">Updating from Goodreads…</div>
+    <div class="counter-updated" id="last-updated">Loading Goodreads shelf…</div>
+  </div>
+
+  <div id="gr_count_source_1798080001">
+    <div class="gr_custom_container_1798080001"></div>
   </div>
 
 <script>
-(async function () {
+(function () {
   const countEl = document.getElementById("book-count");
   const updatedEl = document.getElementById("last-updated");
-  try {
-    const response = await fetch("./total-books.json?t=" + Date.now(), { cache: "no-store" });
-    if (!response.ok) throw new Error("Count file unavailable");
-    const data = await response.json();
-    if (!Number.isInteger(data.count) || data.count < 0) throw new Error("Invalid count");
-    countEl.textContent = data.count.toLocaleString("en-US");
-    updatedEl.textContent = data.updated_at
-      ? "Updated " + new Date(data.updated_at).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" })
-      : "Synced with Goodreads";
-  } catch (error) {
-    countEl.textContent = "—";
-    updatedEl.textContent = "Goodreads count temporarily unavailable";
+  const container = document.querySelector(".gr_custom_container_1798080001");
+  const started = Date.now();
+  let lastCount = 0;
+  let stableChecks = 0;
+
+  function readWidgetCount() {
+    const books = container.querySelectorAll(".gr_custom_each_container_1798080001");
+    const count = books.length;
+
+    if (count > 0) {
+      if (count === lastCount) stableChecks++;
+      else stableChecks = 0;
+      lastCount = count;
+
+      // Wait until Goodreads has finished inserting its book entries.
+      if (stableChecks >= 3 || Date.now() - started > 12000) {
+        countEl.textContent = count.toLocaleString("en-US");
+        updatedEl.textContent = "Live count from Goodreads";
+        return;
+      }
+    }
+
+    if (Date.now() - started < 20000) {
+      setTimeout(readWidgetCount, 500);
+    } else {
+      updatedEl.textContent = "Could not load Goodreads shelf";
+    }
   }
+
+  const observer = new MutationObserver(readWidgetCount);
+  observer.observe(container, { childList: true, subtree: true });
+  setTimeout(readWidgetCount, 500);
 })();
 </script>
+
+<script
+src="https://www.goodreads.com/review/custom_widget/144024437.Pat's%20bookshelf:%20read?cover_position=left&cover_size=small&num_books=200&order=d&shelf=read&show_author=0&show_cover=0&show_rating=0&show_review=0&show_tags=0&show_title=1&sort=date_read&widget_bg_color=191919&widget_bg_transparent=true&widget_border_width=0&widget_id=1798080001&widget_text_color=E8DFCE&widget_title_size=medium&widget_width=thin"
+type="text/javascript" charset="utf-8"></script>
 </body>
 </html>
