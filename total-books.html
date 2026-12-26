@@ -73,12 +73,17 @@
     font-size: 9px;
   }
 
-  /* Goodreads' official widget is loaded in the browser and kept off-screen. */
-  #gr_count_source_1798080001,
-  #gr_custom_widget_1798080001,
-  #gr_custom_widget_1798080001 * {
-    display: none !important;
-    visibility: hidden !important;
+  /* Keep Goodreads' widget loaded for counting, but move it fully off-screen. */
+  #gr_count_source_1798080001 {
+    position: fixed !important;
+    left: -10000px !important;
+    top: 0 !important;
+    width: 1px !important;
+    height: 1px !important;
+    overflow: hidden !important;
+    opacity: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
   }
 </style>
 </head>
