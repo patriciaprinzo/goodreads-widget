@@ -8,10 +8,12 @@
   html, body {
     margin: 0;
     padding: 0;
-    background: #191919;
+    min-height: 100%;
+    background-color: #191919 !important;
     color: #E8DFCE;
     font-family: Georgia, serif;
   }
+  body { min-height: 100vh; }
   body { padding: 12px; }
   .journal-header { margin-bottom: 13px; }
   .journal-title {
@@ -72,13 +74,11 @@
   }
 
   /* Goodreads' official widget is loaded in the browser and kept off-screen. */
-  #gr_count_source_1798080001 {
-    position: absolute;
-    left: -10000px;
-    top: 0;
-    width: 600px;
-    visibility: hidden;
-    pointer-events: none;
+  #gr_count_source_1798080001,
+  #gr_custom_widget_1798080001,
+  #gr_custom_widget_1798080001 * {
+    display: none !important;
+    visibility: hidden !important;
   }
 </style>
 </head>
